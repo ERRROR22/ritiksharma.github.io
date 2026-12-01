@@ -6,7 +6,7 @@ import { spaNotFound } from "./server/vite-spa-404";
 import { blogPosts } from "./src/data/blogPosts";
 
 // https://vitejs.dev/config/
-const base = process.env.VITE_BASE_URL || '/ritiksharma.github.io/';
+const base = process.env.VITE_BASE_URL || '/';
 
 export default defineConfig(({ mode }) => ({
   base,

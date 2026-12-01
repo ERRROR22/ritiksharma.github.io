@@ -26,7 +26,7 @@ jobs:
           if [ "${{ github.event_name }}" == "pull_request" ]; then
             echo "base=/ritiksharma.github.io/preview/${{ github.event.pull_request.number }}/" >> $GITHUB_OUTPUT
           else
-            echo "base=/ritiksharma.github.io/" >> $GITHUB_OUTPUT
+            echo "base=/" >> $GITHUB_OUTPUT
           fi
       - uses: actions/setup-node@v5
         with:
