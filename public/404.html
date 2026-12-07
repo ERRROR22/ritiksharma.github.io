@@ -8,10 +8,14 @@
       // GitHub Pages serves this file for unknown paths (with a 404 status).
       // Encode the requested path into a query string and hand it to the SPA,
       // which restores it via history.replaceState in index.html.
-      // segmentCount = number of path segments in the deploy base
-      // (1 for https://<user>.github.io/<repo>/, 0 for a custom domain root).
-      var segmentCount = 1;
       var l = window.location;
+      // GitHub Pages project sites use the repository segment; custom domains use the root.
+      var pathSegments = l.pathname.split('/').filter(Boolean);
+      var segmentCount = l.hostname.endsWith('.github.io') ? 1 : 0;
+      // Pull-request previews add /preview/<number>/ below the repository path.
+      if (segmentCount === 1 && pathSegments[1] === 'preview' && /^\d+$/.test(pathSegments[2] || '')) {
+        segmentCount = 3;
+      }
       l.replace(
         l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
         l.pathname.split('/').slice(0, 1 + segmentCount).join('/') + '/?/' +
