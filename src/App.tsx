@@ -5,6 +5,7 @@ import { lazy, Suspense } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
+import { APP_ROUTES } from "@/data/siteRoutes";
 
 const Index = lazy(() => import("./pages/Index"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
@@ -29,16 +30,16 @@ const App = () => (
         <BrowserRouter basename={import.meta.env.BASE_URL}>
           <Suspense fallback={<div className="min-h-screen bg-background" />}>
             <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/blog/:slug" element={<BlogPost />} />
-              <Route path="/accessibility" element={<Accessibility />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/admin" element={<Admin />} />
-              <Route path="/now" element={<NowPage />} />
-              <Route path="/github" element={<GitHubStats />} />
-              <Route path="/github/tasks" element={<GitHubTaskTracker />} />
-              <Route path="/projects/newsverify" element={<NewsVerifyCaseStudy />} />
-              <Route path="/roadmap" element={<RoadmapPage />} />
+              <Route path={APP_ROUTES.home} element={<Index />} />
+              <Route path={APP_ROUTES.blog} element={<BlogPost />} />
+              <Route path={APP_ROUTES.accessibility} element={<Accessibility />} />
+              <Route path={APP_ROUTES.contact} element={<ContactPage />} />
+              <Route path={APP_ROUTES.admin} element={<Admin />} />
+              <Route path={APP_ROUTES.now} element={<NowPage />} />
+              <Route path={APP_ROUTES.github} element={<GitHubStats />} />
+              <Route path={APP_ROUTES.githubTasks} element={<GitHubTaskTracker />} />
+              <Route path={APP_ROUTES.newsVerify} element={<NewsVerifyCaseStudy />} />
+              <Route path={APP_ROUTES.roadmap} element={<RoadmapPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

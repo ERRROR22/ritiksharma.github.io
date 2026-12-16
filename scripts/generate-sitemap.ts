@@ -4,6 +4,7 @@ import { writeFileSync } from "fs";
 import { resolve } from "path";
 
 import { blogPosts } from "../src/data/blogPosts";
+import { APP_ROUTES, blogPostPath } from "../src/data/siteRoutes";
 
 const BASE_URL = "https://ritiksharma.lovable.app";
 
@@ -29,16 +30,16 @@ const toIsoDate = (value: string): string | undefined => {
 };
 
 const entries: SitemapEntry[] = [
-  { path: "/", changefreq: "weekly", priority: "1.0" },
-  { path: "/accessibility", changefreq: "yearly", priority: "0.3" },
-  { path: "/contact", changefreq: "monthly", priority: "0.8" },
-  { path: "/github", changefreq: "weekly", priority: "0.8" },
-  { path: "/github/tasks", changefreq: "monthly", priority: "0.4" },
-  { path: "/now", changefreq: "weekly", priority: "0.6" },
-  { path: "/roadmap", changefreq: "weekly", priority: "0.5" },
-  { path: "/projects/newsverify", changefreq: "monthly", priority: "0.8" },
+  { path: APP_ROUTES.home, changefreq: "weekly", priority: "1.0" },
+  { path: APP_ROUTES.accessibility, changefreq: "yearly", priority: "0.3" },
+  { path: APP_ROUTES.contact, changefreq: "monthly", priority: "0.8" },
+  { path: APP_ROUTES.github, changefreq: "weekly", priority: "0.8" },
+  { path: APP_ROUTES.githubTasks, changefreq: "monthly", priority: "0.4" },
+  { path: APP_ROUTES.now, changefreq: "weekly", priority: "0.6" },
+  { path: APP_ROUTES.roadmap, changefreq: "weekly", priority: "0.5" },
+  { path: APP_ROUTES.newsVerify, changefreq: "monthly", priority: "0.8" },
   ...blogPosts.map((post) => ({
-    path: `/blog/${post.slug}`,
+    path: blogPostPath(post.slug),
     lastmod: toIsoDate(post.date),
     changefreq: "monthly" as const,
     priority: "0.7",

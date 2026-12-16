@@ -8,6 +8,7 @@
     "dev": "vite",
     "prebuild": "npx --yes tsx scripts/generate-sitemap.ts",
     "build": "vite build",
+    "postbuild": "npx --yes tsx scripts/generate-static-pages.ts",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",

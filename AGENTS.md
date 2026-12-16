@@ -5,3 +5,4 @@
 - Public project case studies use lazy top-level routes registered in the SPA route table and sitemap so direct visits, real 404 handling, and indexing stay aligned.
 - GitHub task statuses use browser localStorage shared by the tracker and Roadmap, keeping the static portfolio editable without backend writes.
 - GitHub Pages builds derive Vite's base from the repository name, and the 404 redirect preserves production or pull-request preview prefixes, because Pages serves project sites below nested paths.
+- Keep React route paths in `src/data/siteRoutes.ts` and generate matching `dist/<route>/index.html` shells after builds, because GitHub Pages must return HTTP 200 for valid deep links.
